@@ -78,7 +78,7 @@ css/style.css는 모바일 퍼스트로 작성했습니다. :root에 색상, 글
 
 #### 6. 문의 폼과 입력 검사
 
-이름, 이메일, 메시지는 모두 필수입니다. 이메일에 hello&#64;만 쓰면 칸 아래에 형식 안내가 뜨고, hello&#64;example.com으로 고치면 바로 사라집니다.
+이름, 이메일, 메시지는 모두 필수입니다. 이메일 칸에 hello@까지만 쓰면 바로 아래에 형식 안내가 뜹니다. 뒤에 example.com을 이어 쓰면 안내가 사라집니다.
 
 ‘입력 확인하기’를 누르면 event.preventDefault()로 전송을 막고 세 칸을 검사합니다. 잘못 입력한 첫 칸으로 커서가 이동하고, 모두 맞으면 ‘입력 확인 완료! 실제로 전송된 내용은 없어요.’가 뜹니다.
 
@@ -103,7 +103,7 @@ js/projects.js에서 저장소 하나가 카드로 바뀌는 과정입니다.
 
 js/projects.js의 fetchProjects()에서 fetch와 async/await로 공개 저장소를 불러옵니다. HTTP 상태는 response.ok로 확인하고 연결 실패와 응답 형식 오류는 try/catch로 처리합니다.
 
-요청 주소 · https&#58;//api.github.com/users/diafao7394-stack/repos
+요청 경로 · GET /users/diafao7394-stack/repos
 
 - **로딩** · 스피너와 ‘프로젝트를 불러오는 중입니다…’
 - **성공** · 언어 버튼, 카드 목록과 개수
