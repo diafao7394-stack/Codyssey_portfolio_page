@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="540" viewBox="0 0 660 540" fill="none" stroke="#162139" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>책상 위의 작은 컴퓨터</title>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5">
+      <circle cx="2.5" cy="2.5" r=".95" fill="#273250" stroke="none"/>
+    </pattern>
+    <pattern id="paper" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)">
+      <path d="M1 0v7" stroke-width="1.25" stroke="#344d84"/>
+    </pattern>
+    <pattern id="scan" patternUnits="userSpaceOnUse" width="4" height="5">
+      <path d="M0 0h4" stroke-width="1.5" stroke="#5f77b6" opacity=".3"/>
+    </pattern>
+    <g id="key" stroke-width="1.8">
+      <rect y="2.9" width="17" height="12" rx="2" fill="#999ca9"/>
+      <rect width="17" height="11.5" rx="2" fill="currentColor"/>
+    </g>
+    <g id="four">
+      <use href="#key"/><use href="#key" x="19"/><use href="#key" x="38"/><use href="#key" x="57"/>
+    </g>
+    <path id="spark" d="M0-21C2-5 6-2 19 0 5 2 3 6 0 21-2 7-6 3-19 0-5-3-2-7 0-21Z"/>
+  </defs>
+
+  <!-- 책상에 드리운 인쇄점 그림자 -->
+  <path d="M40 458 191 367 502 371 627 411 521 459 513 479 390 509 91 490Z" fill="url(#paper)" stroke="none" opacity=".38"/>
+  <path d="m216 394 172 28 104-48 103 36-110 43-132 14-216-41z" stroke="none" fill="#18243b" opacity=".9"/>
+  <path d="m32 459 16 2m-2 15 88 9m12 1 13 1m146 17 84 7 14-6m178-69 28-12m14-5 10-4" stroke-width="2.4"/>
+  <path d="M172 355C74 334 59 382 90 399S52 424 107 436" stroke-width="8"/>
+  <path d="M172 354C74 333 59 381 90 398S52 423 107 435" stroke="#aaaebe" stroke-width="1.8"/>
+
+  <!-- 화분과 새 잎 -->
+  <g>
+    <path d="M533 339q5-68-17-115m20 100q17-58 49-80m-56 84q-22-44-61-49m67 59q-1-14 39-32" stroke-width="4"/>
+    <path d="M526 264c-35-12-60-51-57-89 31 8 69 50 57 89Z" fill="#72b982"/>
+    <path d="M525 263q-19-34-42-64m20 28-2-14m6 23-12-4" stroke-width="2"/>
+    <path d="M552 293c4-58 35-97 72-101-2 39-27 89-72 101Z" fill="#96d18e"/>
+    <path d="M551 294c16-29 35-53 57-80m-27 34 2-14m-13 30 23-10" stroke-width="2.4"/>
+    <path d="M545 318c13-30 45-40 81-27-14 25-52 40-81 27Z" fill="#67ac7b"/>
+    <path d="M544 318q25-11 60-19m-32 8 10 5" stroke-width="2.3"/>
+    <path d="M518 323c-7-41-36-63-75-61 18 38 41 61 75 61Z" fill="#8cca8b"/>
+    <path d="m480 290 36 31" stroke-width="2"/>
+    <path d="M536 269q-12-32 20-93 20 55-20 93Z" fill="#b6db83"/>
+    <path d="m535 271 15-61" stroke-width="2"/>
+    <path d="M479 340h106l-12 68q-36 20-79 1z" fill="#ff8048"/>
+    <path d="m481 351 36 1 8 65q-16-1-31-8z" fill="url(#dots)" stroke="none"/>
+    <path d="m554 404 6-34m2-5 1-4" stroke="#ffcb8d" stroke-width="5"/>
+    <path d="M473 327q1-7 16-5c33 4 61 4 93-1q10-2 11 4l-1 16q0 5-7 7c-28 8-77 8-107 0q-5-1-5-6z" fill="#ff9856"/>
+    <path d="M491 330q57 6 89-1" stroke-width="3.4" stroke="#ffe0a9"/>
+  </g>
+
+  <!-- 본체 받침과 케이스 -->
+  <path d="m160 359 291-18 13 24-1 14-75 38-226-20q-5-1-5-8z" fill="#adb1be"/>
+  <path d="m157 376 226 18 6 22-227-18q-5-1-5-7Z" fill="#e0d7c1"/>
+  <path d="m162 386 223 19 72-35" stroke-width="2"/>
+  <path d="M138 93 212 55q8-5 21-4l246 20q18 1 18 21v249q0 14-13 20l-84 42-119-123Z" fill="#b7bbcb"/>
+  <path d="M138 93 212 55q8-5 21-4l246 20q9 1 13 6l-90 45Z" fill="#efe6cf"/>
+  <path d="m153 90 245 20 72-34M215 60l-31 16" stroke-width="3" stroke="#fffaf0"/>
+  <path d="M404 123 495 79q-7 6-7 15v249q0 6-5 9l-76 39Z" fill="url(#dots)" opacity=".48" stroke="none"/>
+  <path d="M427 108q9 3 9 16v250q0 9-5 13m47-302q8 2 8 16v106" stroke-width="2.4"/>
+  <path d="m444 163 34-17m-34 26 34-17m-34 26 34-17m-34 26 34-17m-34 26 34-17m-34 26 34-17m-34 26 34-17" stroke-width="4"/>
+  <path d="m448 326 28-14m-28 22 28-14m-28 22 28-14m-28 22 28-14" stroke-width="3.2"/>
+  <path d="M221 70l132 11m-139-7 132 11m-139-7 132 11" stroke-width="1.8"/>
+  <g transform="matrix(1 .082 0 1 125 93)">
+    <rect width="286" height="288" rx="19" fill="#fff5dc" stroke-width="4.3"/>
+    <rect x="6.5" y="6.5" width="273" height="275" rx="14" stroke="#e2d7bc" stroke-width="3"/>
+    <path d="M11 31V19q1-9 11-9h224m-235 31v23" stroke="#fffef7" stroke-width="4"/>
+    <rect x="21" y="22" width="244" height="194" rx="26" fill="#c4bfaf" stroke-width="3"/>
+    <path d="M28 208 54 184l187-1 16 25q-7 8-21 8H48q-13 0-20-8Z" fill="#ede6d3" stroke="none"/>
+    <path d="m28 29 21 23m211-21-23 22m-208 155 23-27m205 27-22-27" stroke-width="2.2"/>
+    <path d="M24 67V52q0-27 24-27h186Q84 34 24 67" stroke="none" fill="url(#dots)" opacity=".68"/>
+    <rect x="21" y="22" width="244" height="194" rx="26" stroke-width="3"/>
+    <path id="glass" d="M60 41Q140 34 226 41q21 2 23 21 6 62 0 113-2 18-23 20-80 8-166 0-19-2-21-20-6-58 0-113 2-19 21-21Z" fill="#192b54" stroke-width="3.6"/>
+    <path d="M60 41Q140 34 226 41q21 2 23 21 6 62 0 113-2 18-23 20-80 8-166 0-19-2-21-20-6-58 0-113 2-19 21-21Z" fill="url(#scan)" stroke="none"/>
+    <path d="M46 140q-4-44 0-76 1-14 16-16 76-7 162 0 9 1 14 6-77-2-132 17-36 13-60 69Z" fill="#fff" opacity=".055" stroke="none"/>
+    <path d="M53 91q0-14 2-22 2-10 9-11l21-2m10-1 6-.5" stroke="#acbddd" stroke-width="4.4"/>
+    <path d="M216 181q14 0 17-9l2-13" stroke="#7b8fb7" stroke-width="3.2"/>
+    <path d="M23 228h239" stroke-width="2"/>
+    <rect x="25" y="241" width="33" height="22" rx="5" fill="#ccbfaa" stroke-width="2.3"/>
+    <rect x="26" y="239" width="32" height="20" rx="4" fill="#ff8048" stroke-width="2.5"/>
+    <path d="M32 244h17" stroke-width="2.4" stroke="#ffd895"/>
+    <circle cx="72" cy="251" r="4.6" fill="#8cdd92" stroke-width="2.4"/>
+    <rect x="142" y="239" width="120" height="24" rx="5" fill="#e4dac2" stroke-width="2.4"/>
+    <path d="M151 250h101" stroke-width="6"/>
+    <path d="M241 257h10" stroke-width="2"/>
+    <path d="M91 256l7-12m1 12 7-12" stroke="#3357e2" stroke-width="4"/>
+    <path d="m107 256 7-12" stroke="#ff8246" stroke-width="4"/>
+  </g>
+  <!-- 마우스와 케이블 -->
+  <path d="M407 397c23-13 56-9 65 10 13 30 72 9 82 33 15 33-27 35-59 13" stroke-width="7.6"/>
+  <path d="M407 396c23-13 56-9 65 10 13 30 72 9 82 33 15 33-27 35-59 13" stroke="#b3bacb" stroke-width="1.7"/>
+  <g transform="translate(480 439) rotate(34)">
+    <rect x="-28" y="3" width="58" height="74" rx="24" fill="#202f70"/>
+    <rect x="-28" width="54" height="70" rx="23" fill="#4167fc"/>
+    <path d="M-27 30h52M0 1v28" stroke-width="2.4"/>
+    <rect x="-4" y="10" width="8" height="15" rx="4" fill="#fbf2df" stroke-width="2.3"/>
+    <path d="M-20 22q2-9 8-12" stroke="#adcaff" stroke-width="3"/>
+  </g>
+  <!--  키보드 -->
+  <g transform="matrix(1 .085 -.70 .78 129 396)">
+    <rect x="6" y="8" width="321" height="87" rx="8" fill="#a9acb8"/>
+    <path d="M5 87 12 95h308l-5-8Z" fill="#e3d9c0" stroke-width="2"/>
+    <rect width="321" height="87" rx="9" fill="#fff4d9"/>
+    <rect x="9" y="7" width="302" height="73" rx="4" fill="#535975" stroke-width="2"/>
+    <g transform="translate(11 9)" color="#fff8e6">
+      <use href="#key" color="#ff8048"/>
+      <use href="#four" x="22"/><use href="#four" x="98"/><use href="#four" x="174"/>
+      <g transform="translate(251 0) scale(2.70 1)" color="#b7c1df"><use href="#key"/></g>
+      <g transform="translate(0 18)">
+        <use href="#key" transform="scale(1.6 1)" color="#bdc7e1"/>
+        <use href="#four" x="30"/><use href="#four" x="106"/><use href="#four" x="182"/>
+        <use href="#key" transform="translate(259 0) scale(2.23 1)" color="#4167fc"/>
+      </g>
+      <g transform="translate(0 36)">
+        <use href="#key" transform="scale(2.2 1)" color="#bdc7e1"/>
+        <use href="#four" x="40"/><use href="#four" x="116"/><use href="#four" x="192"/>
+        <use href="#key" transform="translate(269 0) scale(1.65 1)" color="#bdc7e1"/>
+      </g>
+      <g transform="translate(0 54)" color="#bec7df">
+        <use href="#four"/>
+        <rect x="77" y="2.9" width="122" height="12" fill="#b3afaa" stroke-width="1.7" rx="2"/><rect x="77" width="122" height="11" fill="#f7f2e6" stroke-width="1.7" rx="2"/>
+        <use href="#four" x="204"/><use href="#key" x="280" color="#ffb94c"/>
+      </g>
+    </g>
+  </g>
+  <!-- 대화 말풍선과 별 -->
+  <g transform="translate(22 87) rotate(-10)">
+    <path d="M23 5h82q20 0 20 20v39q0 18-20 18H94v23L67 82H22Q4 82 4 63V24Q4 5 23 5Z" fill="#19243d"/>
+    <path d="M19 0h82q20 0 20 20v39q0 18-20 18H88v21L63 77H18Q0 77 0 58V19Q0 0 19 0Z" fill="#375ff4"/>
+    <path d="M40 24 24 38l16 14m40-28 16 14-16 14m-26 5 13-38" stroke="#fff" stroke-width="6.4"/>
+  </g>
+  <use href="#spark" transform="translate(544 91) scale(1.2)" fill="#ffc54f" stroke-width="2.7"/>
+  <use href="#spark" transform="translate(585 125) scale(.61)" fill="#ff874f" stroke-width="4.6"/>
+  <use href="#spark" transform="translate(64 269) scale(.88)" fill="#ffc954"/>
+  <path d="m155 48 4 10m13-24-1 17m-35 9 10 7" stroke="#fa773f" stroke-width="5"/>
+  <path d="M88 222h12m-6-6v12m472-70h12m-6-6v12M384 26h12m-6-6v12" stroke="#466af8" stroke-width="3.4"/>
+  <g stroke="none" fill="#385ff4">
+    <circle cx="42" cy="312" r="3.2"/><circle cx="587" cy="78" r="3"/><circle cx="98" cy="43" r="3.6"/>
+  </g>
+</svg>

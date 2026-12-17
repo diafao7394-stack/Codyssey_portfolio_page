@@ -1,0 +1,10 @@
+{
+  "folders": [{ "path": "." }],
+  "extensions": { "recommendations": ["ritwickdey.LiveServer"] },
+  "settings": {
+    "liveServer.settings.host": "127.0.0.1",
+    "liveServer.settings.port": 5500,
+    "liveServer.settings.root": "/",
+    "files.encoding": "utf8"
+  }
+}
