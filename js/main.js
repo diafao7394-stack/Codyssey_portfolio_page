@@ -1,4 +1,4 @@
-// 테마를 직접 고르기 전에는 운영체제의 설정을 따릅니다.
+// 복원할 때 저장값이 없으면 null을 유지해 운영체제의 테마 변경을 따라갑니다.
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme-toggle');
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -26,6 +26,7 @@ const renderTheme = () => {
 themeButton.addEventListener('click', () => {
   chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   renderTheme();
+  // 시스템 설정을 읽은 직후에는 저장하지 않고 직접 고른 값만 남깁니다.
   try {
     localStorage.setItem(THEME_KEY, chosenTheme);
   } catch {
@@ -34,6 +35,25 @@ themeButton.addEventListener('click', () => {
 });
 systemDark.addEventListener('change', renderTheme);
 renderTheme();
+
+// 이름의 폭을 미리 확보해 한 글자씩 나타나도 뒤의 ‘입니다’가 움직이지 않게 합니다.
+const typeName = () => {
+  if (reducedMotion.matches || window.matchMedia('(max-height: 390px)').matches) return;
+  const signature = document.querySelector('.signature');
+  const letters = Array.from(signature.textContent, (char) => {
+    const span = document.createElement('span');
+    span.textContent = char;
+    return span;
+  });
+  signature.replaceChildren(...letters);
+  letters.forEach((letter, index) => {
+    letter.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: (index + 1) * 80,
+      easing: 'step-end'
+    });
+  });
+};
+typeName();
 
 // 모바일 메뉴
 const header = document.querySelector('.header');
@@ -48,6 +68,7 @@ const updateMenuButton = (open) => {
 };
 
 const closeMenu = () => {
+  if (!navMenu.classList.contains('active')) return;
   navMenu.classList.remove('active');
   updateMenuButton(false);
 };
@@ -64,17 +85,19 @@ document.addEventListener('keydown', (event) => {
     hamburger.focus();
   }
 });
+// 링크의 기본 동작을 유지해야 주소의 #섹션과 뒤로 가기가 함께 동작합니다.
 document.addEventListener('click', (event) => {
-  if (!header.contains(event.target)) closeMenu();
+  if (hamburger.contains(event.target)) return;
+  if (!navMenu.contains(event.target) || event.target.closest('a')) closeMenu();
 });
 header.addEventListener('focusout', (event) => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
 });
-wideScreen.addEventListener('change', closeMenu);
-
-// 앵커의 URL과 뒤로 가기를 살리고, 부드러운 이동은 CSS scroll-behavior에 맡깁니다.
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', closeMenu);
+wideScreen.addEventListener('change', ({ matches }) => {
+  // 화면 폭을 바꿀 때 방금 사용하던 메뉴가 사라지면 보이는 버튼으로 이동합니다.
+  if (!matches && navMenu.contains(document.activeElement)) hamburger.focus();
+  if (matches && document.activeElement === hamburger) navLinks[0].focus();
+  closeMenu();
 });
 
 const NAV_CHANGE_POINT = 60;
@@ -85,15 +108,16 @@ let activeSection = '';
 
 const updateScroll = () => {
   const y = window.scrollY;
-  header.classList.toggle('scrolled', y >= NAV_CHANGE_POINT);
-  topButton.hidden = y < SCROLL_TOP_POINT;
-
+  // 위치를 먼저 모두 읽은 뒤 화면을 바꿔 스크롤 도중 레이아웃 재계산을 줄입니다.
   const marker = header.offsetHeight + window.innerHeight * 0.24;
   let currentId = 'hero';
   sections.forEach((section) => {
     if (section.getBoundingClientRect().top <= marker) currentId = section.id;
   });
   if (y + window.innerHeight >= root.scrollHeight - 2) currentId = 'contact';
+  header.classList.toggle('scrolled', y >= NAV_CHANGE_POINT);
+  const hideTopButton = y < SCROLL_TOP_POINT;
+  if (topButton.hidden !== hideTopButton) topButton.hidden = hideTopButton;
   if (currentId === activeSection) return;
 
   activeSection = currentId;
@@ -153,8 +177,10 @@ const validate = (field) => {
 };
 
 const checkField = (field) => {
-  errors[field.name] = validate(field);
-  const message = errors[field.name];
+  const message = validate(field);
+  // 입력할 때마다 검사하되 같은 오류를 화면 낭독기에 반복해서 알리지 않습니다.
+  if (message === errors[field.name]) return;
+  errors[field.name] = message;
   field.setAttribute('aria-invalid', String(Boolean(message)));
   document.getElementById(field.id + '-error').textContent = message;
 };

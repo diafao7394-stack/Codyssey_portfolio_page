@@ -4,8 +4,9 @@ const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?type=owner&
 const projectList = document.querySelector('.project-list');
 const projectCount = document.querySelector('#project-count');
 const filters = document.querySelector('.filters');
+const projectHeading = document.querySelector('#projects-heading');
 
-// GitHub의 소개란이 비어 있는 경우에만, 각 공개 README의 요약을 사용합니다.
+// GitHub에 설명이 없는 저장소만 아래 소개를 사용합니다.
 const summaries = new Map([
   ['CodysseyCalculator', '두 필터로 3×3 패턴을 비교하는 미니 NPU 시뮬레이터입니다. 직접 패턴을 입력하거나 파일로 한꺼번에 시험할 수 있어요.'],
   ['CodysseyQuiz', '다섯 개의 역사 문제를 풀어 보는 4지선다 콘솔 퀴즈입니다. 직접 만든 문제도 추가할 수 있어요.'],
@@ -46,15 +47,16 @@ const createCard = ({ name, description, language, stars, date }) => `
       </svg>
       <svg class="jump" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </div>
-    <h3><a href="https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}" target="_blank" rel="noopener noreferrer">${escapeText(name)}<span class="sr-only"> GitHub에서 보기 (새 창)</span></a></h3>
-    <p>${escapeText(description)}</p>
+    <h3><a href="https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}" target="_blank" rel="noopener noreferrer">${escapeText(name).replaceAll('_', '_<wbr>')}<span class="sr-only"> GitHub에서 보기 (새 창)</span></a></h3>
+    ${description ? `<p>${escapeText(description)}</p>` : ''}
     <div class="meta">
       <span class="language${language === '기타' ? ' unclassified' : ''}">${escapeText(language)}</span>
       <span class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.2 6.4 7.1 1-5.2 5.1 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.2-5.1 7.1-1Z"/></svg><span class="sr-only">스타 </span>${stars}</span>
-      <span class="date">${date ? '<span class="sr-only">마지막 갱신 </span>' + date.replaceAll('-', '.') : ''}</span>
+      ${date ? `<time class="date" datetime="${date}"><span class="sr-only">마지막 갱신 </span>${date.replaceAll('-', '.')}</time>` : ''}
     </div>
   </article>`;
 
+// 필터를 바꿔도 원본 목록은 그대로 둡니다. 카드와 개수는 같은 목록에서 계산합니다.
 let projectState = { status: 'loading', repos: [], language: '전체', error: '' };
 
 const renderFilters = (repos) => {
@@ -69,11 +71,12 @@ const renderFilters = (repos) => {
   });
 };
 
-const renderProjects = () => {
+const renderProjects = (previousRepos) => {
   const { status, repos, language, error } = projectState;
   filters.hidden = status !== 'success';
   projectList.setAttribute('aria-busy', String(status === 'loading'));
-  projectCount.textContent = '';
+  // 목록 전체를 다시 읽지 않도록 상태와 결과 개수만 알립니다.
+  projectCount.classList.toggle('sr-only', status !== 'success');
 
   if (status === 'loading') {
     projectList.innerHTML = '<div class="status"><span class="spinner"></span>프로젝트를 불러오는 중입니다…</div>';
@@ -87,18 +90,26 @@ const renderProjects = () => {
   } else if (status === 'empty') {
     projectList.innerHTML = '<p class="status">표시할 프로젝트가 없습니다.</p>';
   } else {
+    // 언어만 바꿀 때는 버튼을 그대로 둬야 키보드 초점도 유지됩니다.
+    if (repos !== previousRepos) {
+      projectList.dataset.total = repos.length;
+      renderFilters(repos);
+    }
     filters.querySelectorAll('button').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     });
     const visible = repos.filter((repo) => language === '전체' || repo.language === language);
     projectList.innerHTML = visible.map(createCard).join('');
     projectCount.textContent = `${language} 프로젝트 ${visible.length}개`;
+    return;
   }
+  projectCount.textContent = projectList.querySelector('.status').textContent.trim();
 };
 
 const setProjectState = (changes) => {
+  const previousRepos = projectState.repos;
   projectState = { ...projectState, ...changes };
-  renderProjects();
+  renderProjects(previousRepos);
 };
 
 const fetchProjects = async () => {
@@ -112,32 +123,43 @@ const fetchProjects = async () => {
       referrerPolicy: 'no-referrer',
       redirect: 'error'
     });
-    if (response.status === 403 || response.status === 429) {
-      setProjectState({ status: 'error', error: 'GitHub에서 요청을 제한했어요. 잠시 후 다시 시도해 주세요.' });
+    // fetch는 404나 500 응답도 반환하므로 본문을 읽기 전에 상태 코드를 확인합니다.
+    if (!response.ok) {
+      const limited = response.status === 403 || response.status === 429;
+      const error = limited
+        ? 'GitHub에서 요청을 제한했어요. 잠시 후 다시 시도해 주세요.'
+        : `GitHub에서 오류가 발생했어요 (HTTP ${response.status}). 잠시 후 다시 시도해 주세요.`;
+      setProjectState({ status: 'error', error });
       return;
     }
-    if (!response.ok) throw new Error('GitHub 응답 오류');
     const data = await response.json();
-    if (!Array.isArray(data)) throw new Error('예상하지 못한 데이터 형식');
+    if (!Array.isArray(data)) throw new SyntaxError('저장소 목록 형식 오류');
     const repos = data.filter(isPublicRepo).map(normalizeRepo);
-    renderFilters(repos);
+    if (data.length && !repos.length && !data.some((repo) => repo?.private)) {
+      throw new SyntaxError('저장소 항목 형식 오류');
+    }
     setProjectState({ status: repos.length ? 'success' : 'empty', repos });
   } catch (error) {
-    const message = error.name === 'AbortError'
-      ? '응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.'
-      : '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+    let message = '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+    if (error.name === 'AbortError') message = '응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.';
+    if (error instanceof SyntaxError) message = 'GitHub에서 받은 데이터를 읽을 수 없어요.';
     setProjectState({ status: 'error', error: message });
   } finally {
     clearTimeout(timeout);
   }
 };
 
-// 목록이나 버튼을 새로 그려도 부모에 등록한 이벤트는 그대로 남습니다.
+// 버튼이 생기기 전부터 존재하는 부모에 한 번만 등록합니다.
 filters.addEventListener('click', (event) => {
   const button = event.target.closest('button');
-  if (button) setProjectState({ language: button.dataset.language });
+  if (button && button.dataset.language !== projectState.language) {
+    setProjectState({ language: button.dataset.language });
+  }
 });
 projectList.addEventListener('click', (event) => {
-  if (event.target.closest('.retry')) fetchProjects();
+  if (!event.target.closest('.retry')) return;
+  // 다시 시도 버튼이 사라져도 다음 Tab으로 프로젝트 영역을 탐색할 수 있게 합니다.
+  projectHeading.focus({ preventScroll: true });
+  fetchProjects();
 });
 fetchProjects();

@@ -1,11 +1,11 @@
 @font-face {
-  font-family: "Pretendard";
-  src: url("../fonts/pretendard-variable.woff2") format("woff2");
+  font-family: "Gon UI";
+  src: url("../fonts/gon-ui.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 
-/* 색과 간격. 아래 기본값은 작은 화면용입니다. */
+/* 테마마다 달라지는 색은 쓰임새로, 섹션 간격과 헤더 높이는 화면 폭별로 관리합니다. */
 :root {
   color-scheme: light;
   --paper: #fcfbf6;
@@ -25,7 +25,7 @@
   --danger: #b32a30;
   --header-bg: rgb(255 254 250 / 96%);
   --shadow: 0 5px 0 rgb(25 34 53 / 6%);
-  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Gon UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --gutter: clamp(20px, 6vw, 48px);
   --space-sm: 12px;
@@ -213,7 +213,6 @@ h1 {
   color: var(--blue);
   margin-right: .07em;
   letter-spacing: -.042em;
-  animation: typing .65s steps(8, end);
 }
 .signature::after {
   content: "";
@@ -224,11 +223,12 @@ h1 {
   height: .17em;
   background-color: var(--accent);
   transform: rotate(-1.2deg);
+  transform-origin: left;
+  animation: underline .32s ease-out .54s backwards;
   clip-path: polygon(0 52%, 2% 30%, 15% 20%, 34% 8%, 58% 4%, 80% 12%, 97% 30%, 100% 56%, 93% 48%, 95% 73%, 82% 56%, 58% 52%, 23% 67%, 2% 96%);
 }
-@keyframes typing {
-  from { clip-path: inset(-10% 100% -20% -5%); }
-  to { clip-path: inset(-10% -6% -20% -5%); }
+@keyframes underline {
+  from { transform: rotate(-1.2deg) scaleX(0); }
 }
 .lead {
   color: var(--body);
@@ -333,7 +333,12 @@ h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 745; letter-spacing: -.
 .section-heading .text-link { padding-block: 6px; }
 
 /* GitHub API와 언어별 필터 */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+/* 버튼은 글자 수만큼 너비를 갖고, 자리가 모자라면 다음 줄로 넘깁니다. */
+.project-tools, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.project-tools { justify-content: space-between; column-gap: 16px; }
+.project-tools:has(.filters:not([hidden])) { margin-bottom: 22px; }
+#project-count { font-size: .93rem; font-weight: 580; color: var(--body); font-variant-numeric: tabular-nums; }
+#projects-heading:focus-visible { outline-offset: 3px; }
 .filters button {
   padding: 8px 18px;
   font-weight: 630;
@@ -348,7 +353,12 @@ h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 745; letter-spacing: -.
 .project-list {
   display: grid;
   gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  --card-min: 295px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+}
+/* 한두 장만 남으면 빈 열을 유지해 필터를 누를 때 카드가 화면 끝까지 늘어나지 않게 합니다. */
+.project-list:has(.project-card:nth-child(-n+2):last-child) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
 }
 .project-card, .status {
   background: var(--surface);
@@ -358,20 +368,14 @@ h3 { font-size: 1.32rem; line-height: 1.32; font-weight: 745; letter-spacing: -.
 }
 .project-card {
   --folder: #7093ff;
+  container-type: inline-size;
   position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: var(--space-md);
 }
-@media (min-width: 768px) {
-  .project-list:has(.project-card:only-child) { width: calc((100% - 20px) / 2); }
-}
-@media (min-width: 1024px) {
-  .project-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); }
-  .project-list:has(.project-card:only-child) { width: calc((100% - 48px) / 3); }
-  .project-list:has(.project-card:nth-child(2):last-child) { width: calc((200% - 24px) / 3); }
-}
+.project-card h3 { font-size: clamp(1.13rem, 8.4cqi, 1.32rem); }
 .project-card:nth-child(3n + 2) { --folder: #ff9b66; }
 .project-card:nth-child(3n + 3) { --folder: #8cc99f; }
 .card-top, .meta, .language, .stars { display: flex; align-items: center; }
@@ -506,7 +510,7 @@ dialog::backdrop { background: rgb(7 16 39 / 58%); }
 .reveal.waiting { opacity: 0; transform: translateY(18px); transition: opacity .48s, transform .48s; }
 .reveal.waiting.visible, .reveal.waiting:focus-within { opacity: 1; transform: none; }
 
-/* 태블릿 */
+/* 768px부터 로고와 다섯 링크, 테마 버튼이 한 줄에 들어갑니다. */
 @media (min-width: 768px) {
   :root { --header-size: 78px; --space-lg: 82px; --gutter: 5.5vw; }
   .hamburger { display: none; }
@@ -550,7 +554,7 @@ dialog::backdrop { background: rgb(7 16 39 / 58%); }
   .footer nav { margin-right: 65px; gap: 28px; }
 }
 
-/* 데스크톱 */
+/* 1024px부터 문의 폼 안에서도 입력란 두 개가 나란히 들어갑니다. */
 @media (min-width: 1024px) {
   :root { --header-size: 84px; --space-lg: 100px; --gutter: 7vw; }
   .brand { font-size: 1.6rem; }
@@ -573,7 +577,9 @@ dialog::backdrop { background: rgb(7 16 39 / 58%); }
   .skills-list { gap: 5%; margin-top: 46px; }
   .skills-list p, .project-card p { font-size: 1.04rem; }
   .project-card { padding: 28px; }
-  .project-list { gap: 24px; }
+  .project-list { --card-min: 275px; gap: var(--space-md); }
+  /* 전체가 네 장이면 두 줄로 맞추고, 필터를 바꿔도 같은 열 너비를 유지합니다. */
+  .project-list[data-total="4"] { --card-min: 40%; }
   .contact-form { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
   .message-field, .submit-row { grid-column: 1 / -1; }
   .footer nav { margin-right: 44px; }
@@ -585,6 +591,6 @@ dialog::backdrop { background: rgb(7 16 39 / 58%); }
   .reveal.waiting { opacity: 1; transform: none; }
 }
 @media print {
-  .header, .hero-actions, .scroll-cue, .scroll-top, .filters, .draw-link { display: none; }
+  .header, .hero-actions, .scroll-cue, .scroll-top, .project-tools, .draw-link { display: none; }
   .project-card, .contact-form { break-inside: avoid; }
 }
